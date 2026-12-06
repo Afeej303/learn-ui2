@@ -1,0 +1,502 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Student &amp; Topic Analytics — SparkUnit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fc5c6ca70d85e40a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'accent-sun': '#FACC15',
+        'on-accent-sun': '#422006',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B2C',
+        'light-on-secondary-container': '#431400',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EEF2FF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#EEF2FF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E0E7FF',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes sparkSpring {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-spark-enter {
+      animation: sparkSpring 240ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spark-enter {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col bg-light-surface overflow-hidden">
+    <!-- Subtle Geometric Background Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute top-28 right-12 w-16 h-16 text-accent-sun opacity-70" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"></path>
+      </svg>
+      <svg class="absolute bottom-24 left-12 w-16 h-16 text-light-secondary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="24"></circle>
+      </svg>
+    </div>
+
+    <!-- Teacher Workspace Header (Shell Parity) -->
+    <header class="relative z-10 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg flex-wrap">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Teacher View · Period 2 (28 students)</p>
+            <h1 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">AP Calculus AB · Unit 3: Detailed Analytics</h1>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="copy-code-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-accent-sun text-on-accent-sun border border-light-secondary border-b-2 font-label text-label-md hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg text-on-accent-sun" aria-hidden="true">content_copy</span>
+            <span id="join-code-label" data-design-text-token="label-md" class="tabular-nums">Join: 482-910</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="assign-class-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">auto_awesome</span>
+            <span id="assign-class-label" data-design-text-token="label-lg">Auto-assign gaps</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Analytics Workspace -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Filter & Search Bar -->
+      <section class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-md shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <!-- Topic & Mastery Filter Pills -->
+        <div class="flex items-center gap-gutter-xs flex-wrap" role="tablist" aria-label="Filter students by status">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="status-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">All students (6)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="reteach" class="status-tab px-3 py-1.5 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Needs reteach (2)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="ontrack" class="status-tab px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-high active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">On track (2)</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-filter="mastered" class="status-tab px-3 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm hover:opacity-90 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Mastered (2)</span>
+          </button>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative w-full md:w-64">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="student-search" type="search" placeholder="Search student..." aria-label="Search student by name" class="w-full pl-9 pr-3 py-2 rounded border-2 border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+        </div>
+      </section>
+
+      <!-- Per-Student Table (8 cols) + Student Deep-Dive Inspector (4 cols) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 8 cols: Student x Topic Mastery Table -->
+        <article class="lg:col-span-8 bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg shadow-sm overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Per-Student &amp; Topic Breakdown</h2>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Click a row to inspect</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Student</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant text-right" data-design-text-token="label-sm">Overall</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant text-right" data-design-text-token="label-sm">Product</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant text-right" data-design-text-token="label-sm">Expon.</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant text-right" data-design-text-token="label-sm">Inner</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Bloom&#39;s Gap</th>
+                  <th class="px-gutter-md py-3 font-label text-label-sm text-light-on-surface-variant text-right" data-design-text-token="label-sm">Time</th>
+                </tr>
+              </thead>
+              <tbody id="student-rows" class="divide-y divide-light-outline-variant">
+                <tr tabindex="0" data-status="reteach" data-name="jordan patel" data-student="{&#34;name&#34;:&#34;Jordan Patel&#34;,&#34;overall&#34;:&#34;58%&#34;,&#34;product&#34;:75,&#34;exp&#34;:60,&#34;inner&#34;:40,&#34;understand&#34;:85,&#34;apply&#34;:65,&#34;analyze&#34;:40,&#34;evaluate&#34;:42,&#34;missed&#34;:&#34;Q6 · Sequence Product + e^(3x) steps&#34;,&#34;time&#34;:&#34;14m 18s&#34;}" class="student-row bg-light-surface-container-low cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Jordan Patel</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-error text-right tabular-nums" data-design-text-token="label-md">58%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">75%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">60%</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-error text-right tabular-nums" data-design-text-token="label-md">40%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm" data-design-text-token="label-sm">Analyze</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">14:18</td>
+                </tr>
+                <tr tabindex="0" data-status="reteach" data-name="maya lin" data-student="{&#34;name&#34;:&#34;Maya Lin&#34;,&#34;overall&#34;:&#34;64%&#34;,&#34;product&#34;:80,&#34;exp&#34;:68,&#34;inner&#34;:45,&#34;understand&#34;:88,&#34;apply&#34;:55,&#34;analyze&#34;:58,&#34;evaluate&#34;:55,&#34;missed&#34;:&#34;Q5 · Evaluate f\u0027(1) for (2x+1)³&#34;,&#34;time&#34;:&#34;13m 05s&#34;}" class="student-row cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Maya Lin</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-secondary text-right tabular-nums" data-design-text-token="label-md">64%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">80%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">68%</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-error text-right tabular-nums" data-design-text-token="label-md">45%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-1 rounded-full bg-accent-sun text-on-accent-sun font-label text-label-sm" data-design-text-token="label-sm">Apply</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">13:05</td>
+                </tr>
+                <tr tabindex="0" data-status="ontrack" data-name="nia williams" data-student="{&#34;name&#34;:&#34;Nia Williams&#34;,&#34;overall&#34;:&#34;75%&#34;,&#34;product&#34;:100,&#34;exp&#34;:75,&#34;inner&#34;:50,&#34;understand&#34;:95,&#34;apply&#34;:80,&#34;analyze&#34;:62,&#34;evaluate&#34;:63,&#34;missed&#34;:&#34;Q4 · Inner derivative of (3x²+1)⁴&#34;,&#34;time&#34;:&#34;11m 42s&#34;}" class="student-row cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Nia Williams</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-primary text-right tabular-nums" data-design-text-token="label-md">75%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">100%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">75%</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-secondary text-right tabular-nums" data-design-text-token="label-md">50%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Evaluate</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">11:42</td>
+                </tr>
+                <tr tabindex="0" data-status="ontrack" data-name="leo torres" data-student="{&#34;name&#34;:&#34;Leo Torres&#34;,&#34;overall&#34;:&#34;81%&#34;,&#34;product&#34;:92,&#34;exp&#34;:82,&#34;inner&#34;:70,&#34;understand&#34;:92,&#34;apply&#34;:84,&#34;analyze&#34;:76,&#34;evaluate&#34;:72,&#34;missed&#34;:&#34;Q7 · Spot mistake in d/dx[sin(4x²)]&#34;,&#34;time&#34;:&#34;10m 50s&#34;}" class="student-row cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Leo Torres</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-light-primary text-right tabular-nums" data-design-text-token="label-md">81%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">92%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">82%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">70%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Evaluate</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">10:50</td>
+                </tr>
+                <tr tabindex="0" data-status="mastered" data-name="priya mehta" data-student="{&#34;name&#34;:&#34;Priya Mehta&#34;,&#34;overall&#34;:&#34;94%&#34;,&#34;product&#34;:100,&#34;exp&#34;:95,&#34;inner&#34;:88,&#34;understand&#34;:100,&#34;apply&#34;:95,&#34;analyze&#34;:92,&#34;evaluate&#34;:89,&#34;missed&#34;:&#34;None · All core concepts clear&#34;,&#34;time&#34;:&#34;09m 14s&#34;}" class="student-row cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Priya Mehta</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-success text-right tabular-nums" data-design-text-token="label-md">94%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">100%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">95%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">88%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Mastered</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">09:14</td>
+                </tr>
+                <tr tabindex="0" data-status="mastered" data-name="sam kim" data-student="{&#34;name&#34;:&#34;Sam Kim&#34;,&#34;overall&#34;:&#34;96%&#34;,&#34;product&#34;:100,&#34;exp&#34;:96,&#34;inner&#34;:92,&#34;understand&#34;:100,&#34;apply&#34;:98,&#34;analyze&#34;:94,&#34;evaluate&#34;:92,&#34;missed&#34;:&#34;None · Ready for Unit 4&#34;,&#34;time&#34;:&#34;08m 40s&#34;}" class="student-row cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <td class="px-gutter-md py-3 font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Sam Kim</td>
+                  <td class="px-gutter-md py-3 font-label text-label-md text-success text-right tabular-nums" data-design-text-token="label-md">96%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">100%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">96%</td>
+                  <td class="px-gutter-md py-3 font-body text-body-md text-light-on-surface text-right tabular-nums" data-design-text-token="body-md">92%</td>
+                  <td class="px-gutter-md py-3"><span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Mastered</span></td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-md text-light-on-surface-variant text-right tabular-nums" data-design-text-token="mono-md">08:40</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Right 4 cols: Student Deep-Dive Inspector -->
+        <article id="student-inspector" class="lg:col-span-4 bg-light-surface-container-lowest border-2 border-light-primary border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md animate-spark-enter">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Student Deep-Dive</span>
+              <h3 id="detail-name" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Jordan Patel</h3>
+            </div>
+            <span id="detail-overall" class="px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums" data-design-text-token="label-md">58%</span>
+          </div>
+
+          <!-- Topic Bars -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Topic Mastery</span>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span data-design-text-token="label-sm">Product Rule</span><span id="bar-product-val" class="tabular-nums" data-design-text-token="label-sm">75%</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div id="bar-product" class="h-full rounded-full bg-light-primary" style="width: 75%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span data-design-text-token="label-sm">Exponential &amp; Chain</span><span id="bar-exp-val" class="tabular-nums" data-design-text-token="label-sm">60%</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div id="bar-exp" class="h-full rounded-full bg-light-secondary-container" style="width: 60%;"></div></div>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between font-label text-label-sm"><span data-design-text-token="label-sm">Inner Derivatives</span><span id="bar-inner-val" class="tabular-nums" data-design-text-token="label-sm">40%</span></div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden"><div id="bar-inner" class="h-full rounded-full bg-light-error" style="width: 40%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Bloom's Profile -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-light-surface-container-low flex justify-between items-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Understand</span>
+              <span id="bloom-u" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">85%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low flex justify-between items-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Apply</span>
+              <span id="bloom-ap" class="font-label text-label-md text-light-on-surface tabular-nums" data-design-text-token="label-md">65%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low flex justify-between items-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Analyze</span>
+              <span id="bloom-an" class="font-label text-label-md text-light-error tabular-nums" data-design-text-token="label-md">40%</span>
+            </div>
+            <div class="p-gutter-sm rounded bg-light-surface-container-low flex justify-between items-center">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Evaluate</span>
+              <span id="bloom-ev" class="font-label text-label-md text-light-error tabular-nums" data-design-text-token="label-md">42%</span>
+            </div>
+          </div>
+
+          <!-- Key Missed Question -->
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Key Missed Question</span>
+            <span id="detail-missed" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Q6 · Sequence Product + e^(3x) steps</span>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="send-practice-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">send</span>
+            <span id="send-practice-label" data-design-text-token="label-lg">Send 1-on-1 practice</span>
+          </button>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-code-btn');
+      const joinLabel = document.getElementById('join-code-label');
+      const assignClassBtn = document.getElementById('assign-class-btn');
+      const assignClassLabel = document.getElementById('assign-class-label');
+
+      const statusTabs = Array.from(document.querySelectorAll('.status-tab'));
+      const searchInput = document.getElementById('student-search');
+      const studentRows = Array.from(document.querySelectorAll('.student-row'));
+
+      const inspector = document.getElementById('student-inspector');
+      const detailName = document.getElementById('detail-name');
+      const detailOverall = document.getElementById('detail-overall');
+      const barProduct = document.getElementById('bar-product');
+      const barProductVal = document.getElementById('bar-product-val');
+      const barExp = document.getElementById('bar-exp');
+      const barExpVal = document.getElementById('bar-exp-val');
+      const barInner = document.getElementById('bar-inner');
+      const barInnerVal = document.getElementById('bar-inner-val');
+      const bloomU = document.getElementById('bloom-u');
+      const bloomAp = document.getElementById('bloom-ap');
+      const bloomAn = document.getElementById('bloom-an');
+      const bloomEv = document.getElementById('bloom-ev');
+      const detailMissed = document.getElementById('detail-missed');
+      const sendPracticeBtn = document.getElementById('send-practice-btn');
+      const sendPracticeLabel = document.getElementById('send-practice-label');
+
+      let activeFilter = 'all';
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        studentRows.forEach((row) => {
+          const matchesStatus = activeFilter === 'all' || row.getAttribute('data-status') === activeFilter;
+          const matchesName = row.getAttribute('data-name').includes(q);
+          row.classList.toggle('hidden', !(matchesStatus && matchesName));
+        });
+      }
+
+      statusTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeFilter = tab.getAttribute('data-filter');
+          statusTabs.forEach((t) => {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+            t.classList.toggle('ring-2', t === tab);
+            t.classList.toggle('ring-light-primary', t === tab);
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+
+      function selectStudent(row) {
+        studentRows.forEach((r) => r.classList.remove('bg-light-surface-container-low'));
+        row.classList.add('bg-light-surface-container-low');
+
+        const data = JSON.parse(row.getAttribute('data-student'));
+        inspector.classList.remove('animate-spark-enter');
+        void inspector.offsetWidth;
+        inspector.classList.add('animate-spark-enter');
+
+        detailName.textContent = data.name;
+        detailOverall.textContent = data.overall;
+        barProduct.style.width = data.product + '%';
+        barProductVal.textContent = data.product + '%';
+        barExp.style.width = data.exp + '%';
+        barExpVal.textContent = data.exp + '%';
+        barInner.style.width = data.inner + '%';
+        barInnerVal.textContent = data.inner + '%';
+        bloomU.textContent = data.understand + '%';
+        bloomAp.textContent = data.apply + '%';
+        bloomAn.textContent = data.analyze + '%';
+        bloomEv.textContent = data.evaluate + '%';
+        detailMissed.textContent = data.missed;
+        sendPracticeLabel.textContent = 'Send 1-on-1 practice';
+      }
+
+      studentRows.forEach((row) => {
+        row.addEventListener('click', () => selectStudent(row));
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectStudent(row);
+          }
+        });
+      });
+
+      copyBtn.addEventListener('click', () => {
+        joinLabel.textContent = 'Copied 482-910!';
+        setTimeout(() => { joinLabel.textContent = 'Join: 482-910'; }, 1400);
+      });
+
+      assignClassBtn.addEventListener('click', () => {
+        assignClassLabel.textContent = 'Assigned to 8 students!';
+        setTimeout(() => { assignClassLabel.textContent = 'Auto-assign gaps'; }, 1600);
+      });
+
+      sendPracticeBtn.addEventListener('click', () => {
+        sendPracticeLabel.textContent = 'Sent to ' + detailName.textContent.split(' ')[0] + '!';
+        setTimeout(() => { sendPracticeLabel.textContent = 'Send 1-on-1 practice'; }, 1600);
+      });
+    })();
+  </script>
+
+
+</body></html>

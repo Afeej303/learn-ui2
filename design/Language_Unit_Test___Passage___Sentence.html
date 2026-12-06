@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Unit Test — Passage &amp; Sentence Builder · SparkUnit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fc5c6ca70d85e40a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'accent-sun': '#FACC15',
+        'on-accent-sun': '#422006',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B2C',
+        'light-on-secondary-container': '#431400',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EEF2FF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#EEF2FF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E0E7FF',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes optionPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    @keyframes waveBar {
+      0%, 100% { transform: scaleY(0.4); }
+      50% { transform: scaleY(1); }
+    }
+    .animate-option-pop { animation: optionPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .wave-playing .wave-bar { animation: waveBar 550ms ease-in-out infinite; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-option-pop, .wave-playing .wave-bar { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col justify-between bg-light-surface overflow-hidden">
+
+    <!-- Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <button type="button" aria-label="Exit language check" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Spanish III · Dialogue &amp; Grammar Mode</p>
+            <h1 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Unit 4: Preterite vs. Imperfect</h1>
+          </div>
+        </div>
+
+        <div class="hidden md:flex flex-col gap-1.5 flex-1 max-w-md">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Question 5 of 10</span>
+            <span class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">50%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden">
+            <div class="h-full rounded-full bg-light-primary" style="width: 50%;"></div>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">
+          <span class="material-symbols-outlined text-label-lg text-success" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-md">Sentence Lab</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Language Workspace -->
+    <main class="flex-1 w-full max-w-3xl mx-auto px-page-margin py-gutter-xl flex flex-col justify-center gap-gutter-lg">
+      <article class="w-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+
+        <!-- Audio Listen & Context Strip -->
+        <div class="flex items-center justify-between gap-gutter-md p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <button id="play-audio-btn" type="button" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change" aria-label="Play Spanish audio">
+              <span id="play-audio-icon" class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">volume_up</span>
+            </button>
+            <div>
+              <p class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Listen to the prompt (0.85x)</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">&#34;Cuando era niño, siempre ___ al parque los domingos.&#34;</p>
+            </div>
+          </div>
+
+          <div id="waveform" class="hidden sm:flex items-center gap-1 h-7" aria-hidden="true">
+            <span class="wave-bar w-1 h-3 rounded-full bg-light-primary"></span>
+            <span class="wave-bar w-1 h-6 rounded-full bg-light-primary" style="animation-delay: 120ms;"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-light-primary" style="animation-delay: 240ms;"></span>
+            <span class="wave-bar w-1 h-7 rounded-full bg-light-primary" style="animation-delay: 80ms;"></span>
+            <span class="wave-bar w-1 h-4 rounded-full bg-light-primary" style="animation-delay: 200ms;"></span>
+          </div>
+        </div>
+
+        <!-- Sentence Builder Prompt -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Bloom&#39;s Level 3 · Apply Grammar in Context</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+            Tap the word tiles in order to complete the habitual past sentence:
+          </h2>
+        </div>
+
+        <!-- Sentence Drop Zone -->
+        <div id="sentence-zone" class="min-h-16 p-gutter-md rounded-md border-2 border-dashed border-light-outline-variant bg-light-surface-container-low/40 flex items-center gap-gutter-sm flex-wrap">
+          <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">Cuando era niño,</span>
+          <span id="blank-slot" class="px-4 py-1.5 rounded bg-light-surface-container-lowest border-2 border-light-primary font-title text-title-md text-light-primary" data-design-text-token="title-md">___</span>
+          <span class="font-body text-body-lg text-light-on-surface" data-design-text-token="body-lg">al parque los domingos.</span>
+        </div>
+
+        <!-- Word Tile Bank -->
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <button type="button" data-word="iba" class="word-tile px-4 py-2.5 rounded bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 font-title text-title-md text-light-on-surface hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change">
+            <span data-design-text-token="title-md">iba</span>
+          </button>
+          <button type="button" data-word="fui" class="word-tile px-4 py-2.5 rounded bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 font-title text-title-md text-light-on-surface hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change">
+            <span data-design-text-token="title-md">fui</span>
+          </button>
+          <button type="button" data-word="voy" class="word-tile px-4 py-2.5 rounded bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 font-title text-title-md text-light-on-surface hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change">
+            <span data-design-text-token="title-md">voy</span>
+          </button>
+          <button type="button" data-word="iré" class="word-tile px-4 py-2.5 rounded bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 font-title text-title-md text-light-on-surface hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change">
+            <span data-design-text-token="title-md">iré</span>
+          </button>
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="lang-feedback" class="hidden items-start gap-gutter-md p-gutter-md rounded-md border">
+          <span id="lang-feedback-icon" class="material-symbols-outlined text-title-lg shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <p id="lang-feedback-text" class="font-body text-body-md" data-design-text-token="body-md"></p>
+        </div>
+
+        <div class="flex items-center justify-end gap-gutter-md">
+          <button id="check-lang-btn" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary-disabled" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:cursor-not-allowed disabled:shadow-none">
+            <span data-design-text-token="label-lg">Check sentence</span>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <footer class="w-full py-gutter-md text-center">
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Language UI adapts to audio prompts, contextual passages, and sentence construction</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const playBtn = document.getElementById('play-audio-btn');
+      const waveform = document.getElementById('waveform');
+      const wordTiles = Array.from(document.querySelectorAll('.word-tile'));
+      const blankSlot = document.getElementById('blank-slot');
+      const checkBtn = document.getElementById('check-lang-btn');
+      const feedback = document.getElementById('lang-feedback');
+      const feedbackIcon = document.getElementById('lang-feedback-icon');
+      const feedbackText = document.getElementById('lang-feedback-text');
+      let pickedWord = null;
+
+      playBtn.addEventListener('click', () => {
+        waveform.classList.add('wave-playing');
+        setTimeout(() => waveform.classList.remove('wave-playing'), 1800);
+      });
+
+      wordTiles.forEach((tile) => {
+        tile.addEventListener('click', () => {
+          pickedWord = tile.getAttribute('data-word');
+          wordTiles.forEach((t) => t.classList.remove('border-light-primary', 'bg-light-surface-variant', 'animate-option-pop'));
+          tile.classList.add('border-light-primary', 'bg-light-surface-variant', 'animate-option-pop');
+          blankSlot.textContent = pickedWord;
+          blankSlot.classList.remove('animate-option-pop');
+          void blankSlot.offsetWidth;
+          blankSlot.classList.add('animate-option-pop');
+          checkBtn.disabled = false;
+          feedback.classList.add('hidden');
+          feedback.classList.remove('flex');
+        });
+      });
+
+      checkBtn.addEventListener('click', () => {
+        feedback.classList.remove('hidden', 'bg-success-container', 'text-on-success-container', 'border-success', 'bg-light-error-container', 'text-light-on-error-container', 'border-light-error');
+        feedback.classList.add('flex');
+        if (pickedWord === 'iba') {
+          feedback.classList.add('bg-success-container', 'text-on-success-container', 'border-success');
+          feedbackIcon.textContent = 'check_circle';
+          feedbackText.textContent = '¡Exacto! "Siempre" signals a habitual past action, which uses the imperfect "iba".';
+        } else {
+          feedback.classList.add('bg-light-error-container', 'text-light-on-error-container', 'border-light-error');
+          feedbackIcon.textContent = 'info';
+          feedbackText.textContent = 'Not quite—because "siempre" describes a repeated habit in the past, use the imperfect "iba" instead of "' + pickedWord + '".';
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

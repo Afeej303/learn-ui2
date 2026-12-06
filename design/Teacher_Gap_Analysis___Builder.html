@@ -1,0 +1,447 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Gap Analysis &amp; Builder — SparkUnit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fc5c6ca70d85e40a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'accent-sun': '#FACC15',
+        'on-accent-sun': '#422006',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B2C',
+        'light-on-secondary-container': '#431400',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EEF2FF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#EEF2FF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E0E7FF',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes sparkSpring {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes cellPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .animate-spark-enter {
+      animation: sparkSpring 280ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .animate-cell-pop {
+      animation: cellPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-spark-enter,
+      .animate-cell-pop {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col bg-light-surface overflow-hidden">
+    <!-- Subtle Geometric Background Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute top-28 right-12 w-16 h-16 text-accent-sun opacity-70" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"></path>
+      </svg>
+      <svg class="absolute bottom-24 left-12 w-16 h-16 text-light-secondary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="24"></circle>
+      </svg>
+    </div>
+
+    <!-- Teacher Workspace Header -->
+    <header class="relative z-10 w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg flex-wrap">
+        <!-- Left: Course & Period -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Teacher View · Period 2 (28 students)</p>
+            <h1 class="font-title text-title-md text-light-on-surface truncate" data-design-text-token="title-md">AP Calculus AB · Unit 3: Derivatives &amp; Chain Rule</h1>
+          </div>
+        </div>
+
+        <!-- Right: Join Code & Add Question -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button id="copy-code-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-accent-sun text-on-accent-sun border border-light-secondary border-b-2 font-label text-label-md hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg text-on-accent-sun" aria-hidden="true">content_copy</span>
+            <span id="join-code-label" data-design-text-token="label-md" class="tabular-nums">Join: 482-910</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="toggle-builder-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" aria-expanded="false" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+            <span id="builder-btn-label" data-design-text-token="label-lg">Add question</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="relative z-10 flex-1 w-full max-w-6xl mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Expandable Quick Question Builder (Hidden by default) -->
+      <section id="builder-panel" class="hidden bg-light-surface-container-lowest border-2 border-light-primary border-b-4 rounded-lg p-gutter-lg shadow-sm flex-col gap-gutter-md animate-spark-enter">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Quick Bloom&#39;s Question Builder</h2>
+          <button id="close-builder-btn" type="button" aria-label="Close builder" class="inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-surface-container-low text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+          <div class="flex flex-col gap-1.5">
+            <label for="builder-bloom" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Bloom&#39;s Level &amp; Format</label>
+            <select id="builder-bloom" class="rounded border-2 border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+              <option>Understand · Multiple choice</option>
+              <option>Apply · Numeric solve</option>
+              <option>Analyze · Order steps</option>
+              <option>Evaluate · Spot the mistake</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="builder-concept" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Concept Tag</label>
+            <select id="builder-concept" class="rounded border-2 border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+              <option>Inner Derivatives</option>
+              <option>Product Rule</option>
+              <option>Exponential &amp; Chain</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="builder-prompt" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Question Stem</label>
+            <input id="builder-prompt" type="text" placeholder="e.g. Find the mistake in d/dx[ln(3x²)]" class="rounded border-2 border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-body text-body-md text-light-on-surface focus:border-light-primary focus:outline-none">
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <span id="builder-toast" class="hidden font-label text-label-md text-success" data-design-text-token="label-md">Added to Unit 3!</span>
+          <button id="save-question-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Save to Unit 3</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Top Summary Metrics -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <!-- Metric 1 -->
+        <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Class Average</span>
+          <div class="flex items-baseline gap-gutter-sm">
+            <span class="font-display text-display-lg text-light-on-surface tabular-nums" data-design-text-token="display-lg">78%</span>
+            <span class="font-label text-label-md text-success tabular-nums" data-design-text-token="label-md">26 / 28 submitted</span>
+          </div>
+        </article>
+
+        <!-- Metric 2 -->
+        <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Top Concept Gap</span>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <span class="font-headline text-headline-md text-light-secondary" data-design-text-token="headline-md">Inner Derivatives</span>
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">13 students missed</span>
+          </div>
+        </article>
+
+        <!-- Metric 3 -->
+        <article class="bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Bloom&#39;s Bottleneck</span>
+          <div class="flex items-baseline gap-gutter-sm flex-wrap">
+            <span class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">Analyze &amp; Evaluate</span>
+            <span class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">52% class avg</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Interactive Gap Heatmap + Targeted Reteach Panel -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Left 7 cols: Concept x Bloom's Taxonomy Heatmap -->
+        <article class="lg:col-span-7 bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Class Gap Heatmap</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Click any cell to inspect who missed it and assign a targeted follow-up.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-[136px_repeat(4,minmax(0,1fr))] gap-gutter-sm items-center text-center">
+            <div></div>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Understand</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Apply</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Analyze</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Evaluate</span>
+
+            <!-- Row 1: Product Rule -->
+            <span class="text-left font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Product Rule</span>
+            <button type="button" data-cell="Product Rule · Understand|94%|26 of 28 students answered correctly.|2 students (Maya R., Leo T.)" class="heatmap-cell py-3 rounded bg-success-container text-on-success-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">94%</button>
+            <button type="button" data-cell="Product Rule · Apply|88%|24 of 28 students solved f&#39;(1) accurately.|4 students (Maya R., Sam K., +2)" class="heatmap-cell py-3 rounded bg-success-container text-on-success-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">88%</button>
+            <button type="button" data-cell="Product Rule · Analyze|76%|6 students swapped the Chain Rule and factoring steps.|6 students (Jordan P., Nia W., +4)" class="heatmap-cell py-3 rounded bg-light-surface-container-low text-light-primary font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">76%</button>
+            <button type="button" data-cell="Product Rule · Evaluate|81%|5 students missed the sign change on cos(x).|5 students (Alex C., Priya M., +3)" class="heatmap-cell py-3 rounded bg-success-container text-on-success-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">81%</button>
+
+            <!-- Row 2: Exponential & Chain -->
+            <span class="text-left font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Exponential</span>
+            <button type="button" data-cell="Exponential · Understand|90%|25 of 28 students remembered e^u · u&#39;.|3 students (Elena G., +2)" class="heatmap-cell py-3 rounded bg-success-container text-on-success-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">90%</button>
+            <button type="button" data-cell="Exponential · Apply|72%|8 students dropped the constant factor when evaluating.|8 students (Leo T., Sam K., +6)" class="heatmap-cell py-3 rounded bg-light-surface-container-low text-light-primary font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">72%</button>
+            <button type="button" data-cell="Exponential · Analyze|64%|10 students struggled ordering Product + e^(3x) steps.|10 students (Maya R., Jordan P., +8)" class="heatmap-cell py-3 rounded bg-accent-sun text-on-accent-sun font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">64%</button>
+            <button type="button" data-cell="Exponential · Evaluate|68%|9 students missed the Power Rule vs Exponential trap.|9 students (Priya M., Alex C., +7)" class="heatmap-cell py-3 rounded bg-accent-sun text-on-accent-sun font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">68%</button>
+
+            <!-- Row 3: Inner Derivatives -->
+            <span class="text-left font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Inner Deriv.</span>
+            <button type="button" data-cell="Inner Derivatives · Understand|82%|23 of 28 identified the Chain Rule formula.|5 students (Sam K., +4)" class="heatmap-cell py-3 rounded bg-success-container text-on-success-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">82%</button>
+            <button type="button" data-cell="Inner Derivatives · Apply|58%|12 students forgot to multiply by du/dx before substituting x = 1.|12 students (Maya R., Leo T., +10)" class="heatmap-cell py-3 rounded bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">58%</button>
+            <button type="button" data-cell="Inner Derivatives · Analyze|49%|14 students struggled sequencing nested outer and inner steps.|14 students (Jordan P., Nia W., +12)" class="heatmap-cell py-3 rounded bg-light-error-container text-light-on-error-container ring-2 ring-light-error font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">49%</button>
+            <button type="button" data-cell="Inner Derivatives · Evaluate|54%|13 students missed that d/dx(4x²) is 8x, not 4x, in Line 2.|13 students (Elena G., Alex C., +11)" class="heatmap-cell py-3 rounded bg-light-error-container text-light-on-error-container font-label text-label-md tabular-nums hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">54%</button>
+          </div>
+        </article>
+
+        <!-- Right 5 cols: Selected Gap Inspector & One-Click Reteach -->
+        <article class="lg:col-span-5 bg-light-surface-container-lowest border-2 border-light-primary border-b-4 rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span id="inspector-title" class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Inner Derivatives · Analyze</span>
+            <span id="inspector-score" class="px-2.5 py-1 rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">49%</span>
+          </div>
+
+          <p id="inspector-desc" class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            14 students struggled sequencing nested outer and inner steps.
+          </p>
+
+          <div class="p-gutter-md rounded-md bg-light-surface-container-low flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Students needing follow-up</span>
+            <span id="inspector-students" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">14 students (Jordan P., Nia W., +12)</span>
+          </div>
+
+          <button id="assign-drill-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">send</span>
+            <span id="assign-drill-label" data-design-text-token="label-lg">Assign targeted drill</span>
+          </button>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const copyBtn = document.getElementById('copy-code-btn');
+      const joinLabel = document.getElementById('join-code-label');
+      const toggleBuilderBtn = document.getElementById('toggle-builder-btn');
+      const closeBuilderBtn = document.getElementById('close-builder-btn');
+      const builderPanel = document.getElementById('builder-panel');
+      const saveQuestionBtn = document.getElementById('save-question-btn');
+      const builderToast = document.getElementById('builder-toast');
+
+      const heatmapCells = Array.from(document.querySelectorAll('.heatmap-cell'));
+      const inspectorTitle = document.getElementById('inspector-title');
+      const inspectorScore = document.getElementById('inspector-score');
+      const inspectorDesc = document.getElementById('inspector-desc');
+      const inspectorStudents = document.getElementById('inspector-students');
+      const assignBtn = document.getElementById('assign-drill-btn');
+      const assignLabel = document.getElementById('assign-drill-label');
+
+      copyBtn.addEventListener('click', () => {
+        joinLabel.textContent = 'Copied 482-910!';
+        setTimeout(() => {
+          joinLabel.textContent = 'Join: 482-910';
+        }, 1400);
+      });
+
+      function setBuilderOpen(open) {
+        toggleBuilderBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          builderPanel.classList.remove('hidden');
+          builderPanel.classList.add('flex');
+        } else {
+          builderPanel.classList.add('hidden');
+          builderPanel.classList.remove('flex');
+        }
+      }
+
+      toggleBuilderBtn.addEventListener('click', () => {
+        const isOpen = toggleBuilderBtn.getAttribute('aria-expanded') === 'true';
+        setBuilderOpen(!isOpen);
+      });
+
+      closeBuilderBtn.addEventListener('click', () => setBuilderOpen(false));
+
+      saveQuestionBtn.addEventListener('click', () => {
+        builderToast.classList.remove('hidden');
+        setTimeout(() => {
+          builderToast.classList.add('hidden');
+          setBuilderOpen(false);
+        }, 1200);
+      });
+
+      heatmapCells.forEach((cell) => {
+        cell.addEventListener('click', () => {
+          heatmapCells.forEach((c) => c.classList.remove('ring-2', 'ring-light-primary', 'ring-light-error', 'animate-cell-pop'));
+          void cell.offsetWidth;
+          cell.classList.add('ring-2', 'ring-light-primary', 'animate-cell-pop');
+          const [title, score, desc, students] = cell.getAttribute('data-cell').split('|');
+          inspectorTitle.textContent = title;
+          inspectorScore.textContent = score;
+          inspectorDesc.textContent = desc;
+          inspectorStudents.textContent = students;
+          assignLabel.textContent = 'Assign targeted drill';
+        });
+      });
+
+      assignBtn.addEventListener('click', () => {
+        assignLabel.textContent = 'Drill assigned!';
+        setTimeout(() => {
+          assignLabel.textContent = 'Assign targeted drill';
+        }, 1600);
+      });
+    })();
+  </script>
+
+
+</body></html>

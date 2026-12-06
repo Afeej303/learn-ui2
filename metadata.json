@@ -1,0 +1,6 @@
+{
+  "name": "SparkUnit",
+  "description": "Subject-adaptive unit assessments, instant mastery feedback, personalized study plans, and teacher gap analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,978 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Unit Test — SparkUnit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="fc5c6ca70d85e40a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1FAE5',
+        'on-success-container': '#065F46',
+        'accent-sun': '#FACC15',
+        'on-accent-sun': '#422006',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FF6B2C',
+        'light-on-secondary-container': '#431400',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EEF2FF',
+        'light-on-background': '#191C1E',
+        'light-surface': '#EEF2FF',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#E0E7FF',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#EC6A06',
+        'dark-on-secondary-container': '#421800',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Alata"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Alata&amp;family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @keyframes sparkEnter {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    @keyframes streakPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    @keyframes optionPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+    @keyframes wrongShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(5px); }
+      70% { transform: translateX(-3px); }
+      85% { transform: translateX(2px); }
+    }
+    @keyframes cardSwap {
+      from {
+        opacity: 0;
+        transform: translateX(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    @keyframes sparkSpring {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-option-pop {
+      animation: optionPop 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .animate-wrong-shake {
+      animation: wrongShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    .animate-card-swap {
+      animation: cardSwap 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .animate-spark-enter {
+      animation: sparkSpring 280ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .animate-streak-pop {
+      animation: streakPop 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-option-pop,
+      .animate-wrong-shake,
+      .animate-card-swap,
+      .animate-spark-enter,
+      .animate-streak-pop {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="relative min-h-screen flex flex-col justify-between bg-light-surface overflow-hidden">
+    <!-- Subtle Geometric Background Accents -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <svg class="absolute top-24 left-10 w-16 h-16 text-accent-sun opacity-70" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z"></path>
+      </svg>
+      <svg class="absolute top-40 right-12 w-20 h-20 text-light-secondary-container opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <circle cx="32" cy="32" r="24"></circle>
+      </svg>
+      <svg class="absolute bottom-28 left-16 w-14 h-14 text-light-primary-container opacity-20" viewBox="0 0 64 64" fill="currentColor">
+        <rect x="12" y="12" width="40" height="40" rx="12" transform="rotate(18 32 32)"></rect>
+      </svg>
+      <svg class="absolute bottom-36 right-20 w-12 h-12 text-success opacity-25" viewBox="0 0 64 64" fill="currentColor">
+        <polygon points="32,8 58,52 6,52"></polygon>
+      </svg>
+    </div>
+
+    <!-- Focused Task-Flow Header -->
+    <header class="w-full border-b border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-5xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Left: Exit & Unit Name -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Exit unit check" class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+          <div class="min-w-0">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AP Calculus AB · Unit 3</p>
+            <h1 class="font-headline text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Derivatives &amp; Chain Rule</h1>
+          </div>
+        </div>
+
+        <!-- Center: Progress Track -->
+        <div class="hidden md:flex flex-col gap-1.5 flex-1 max-w-md">
+          <div class="flex items-center justify-between">
+            <span id="progress-label" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">Question 4 of 12</span>
+            <span id="progress-pct" class="font-label text-label-sm text-light-primary tabular-nums" data-design-text-token="label-sm">33%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-light-surface-container-high overflow-hidden" role="progressbar" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100" aria-label="Unit test progress">
+            <div id="progress-bar-fill" class="h-full rounded-full bg-light-primary transition-transform duration-surface-enter ease-surface-enter origin-left" style="transform: scaleX(0.333);"></div>
+          </div>
+        </div>
+
+        <!-- Right: Streak Chip & Timer -->
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: chip-with-icon -->
+          <button id="streak-chip" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-accent-sun text-on-accent-sun border border-light-secondary border-b-2 font-label text-label-md hover:opacity-95 active:scale-95 transition-transform duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-label-lg text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span id="streak-count" data-design-text-token="label-md" class="tabular-nums">3 streak</span>
+          </button>
+
+          <div class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-label-md tabular-nums">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">schedule</span>
+            <span id="timer-display" data-design-text-token="label-md">14:20</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Focused Question Stage -->
+    <main class="relative z-10 flex-1 w-full max-w-3xl mx-auto px-page-margin py-gutter-xl flex flex-col justify-center gap-gutter-lg">
+
+      <!-- Question Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article id="question-card" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded-lg p-gutter-lg md:p-gutter-xl shadow-sm flex flex-col gap-gutter-lg animate-spark-enter">
+        <!-- Card Top Meta Row: Bloom's Taxonomy Level Switcher & Flag -->
+        <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+          <div class="flex items-center gap-gutter-xs flex-wrap" role="tablist" aria-label="Bloom&#39;s taxonomy question type">
+            <button type="button" role="tab" aria-selected="true" data-bloom-idx="0" class="bloom-tab inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Understand · MCQ</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-bloom-idx="1" class="bloom-tab inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-high active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Apply · Solve</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-bloom-idx="2" class="bloom-tab inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-high active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Analyze · Sequence</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-bloom-idx="3" class="bloom-tab inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm hover:bg-light-surface-container-high active:scale-95 transition-transform duration-state-change ease-state-change">
+              <span data-design-text-token="label-sm">Evaluate · Spot Error</span>
+            </button>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button id="flag-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container-low hover:text-light-on-surface active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span id="flag-icon" class="material-symbols-outlined text-label-lg" aria-hidden="true">flag</span>
+            <span id="flag-label" data-design-text-token="label-md">Flag for review</span>
+          </button>
+        </div>
+
+        <!-- Question Stem & Equation -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <!-- COMPONENT: chip-action -->
+            <span id="concept-chip" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm">
+              <span id="concept-label" data-design-text-token="label-sm">Concept: Chain Rule</span>
+            </span>
+            <span id="bloom-badge" class="font-label text-label-sm text-light-secondary" data-design-text-token="label-sm">Bloom&#39;s Level 2 · Understand</span>
+          </div>
+
+          <h2 id="question-stem" class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">
+            Find the derivative of f(x) with respect to x:
+          </h2>
+
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded-md px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <code id="question-equation" class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">
+              f(x) = (3x² + 1)⁴
+            </code>
+            <span id="question-type-label" class="font-label text-label-sm text-light-on-surface-variant hidden sm:inline" data-design-text-token="label-sm">Multiple choice</span>
+          </div>
+        </div>
+
+        <!-- 1. UNDERSTAND: Multiple Choice Options -->
+        <div id="options-list" class="grid grid-cols-1 gap-gutter-md" role="radiogroup" aria-label="Answer choices">
+          <div role="radio" aria-checked="false" tabindex="0" data-option-index="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-tile flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:bg-light-surface-container-low hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="option-badge inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-lg shrink-0" data-design-text-token="label-lg">A</span>
+            <div class="flex-1 min-w-0">
+              <p class="option-text font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">4(3x² + 1)³</p>
+            </div>
+            <span class="option-shortcut font-label text-label-sm text-light-on-surface-variant hidden sm:inline tabular-nums" data-design-text-token="label-sm">Key 1</span>
+          </div>
+
+          <div role="radio" aria-checked="false" tabindex="0" data-option-index="1" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-tile flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:bg-light-surface-container-low hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="option-badge inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-lg shrink-0" data-design-text-token="label-lg">B</span>
+            <div class="flex-1 min-w-0">
+              <p class="option-text font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">24x(3x² + 1)³</p>
+            </div>
+            <span class="option-shortcut font-label text-label-sm text-light-on-surface-variant hidden sm:inline tabular-nums" data-design-text-token="label-sm">Key 2</span>
+          </div>
+
+          <div role="radio" aria-checked="false" tabindex="0" data-option-index="2" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-tile flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:bg-light-surface-container-low hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="option-badge inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-lg shrink-0" data-design-text-token="label-lg">C</span>
+            <div class="flex-1 min-w-0">
+              <p class="option-text font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">12x(3x² + 1)³</p>
+            </div>
+            <span class="option-shortcut font-label text-label-sm text-light-on-surface-variant hidden sm:inline tabular-nums" data-design-text-token="label-sm">Key 3</span>
+          </div>
+
+          <div role="radio" aria-checked="false" tabindex="0" data-option-index="3" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="option-tile flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:bg-light-surface-container-low hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="option-badge inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-lg shrink-0" data-design-text-token="label-lg">D</span>
+            <div class="flex-1 min-w-0">
+              <p class="option-text font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">4(6x)³</p>
+            </div>
+            <span class="option-shortcut font-label text-label-sm text-light-on-surface-variant hidden sm:inline tabular-nums" data-design-text-token="label-sm">Key 4</span>
+          </div>
+        </div>
+
+        <!-- 2. APPLY: Numeric / Expression Solve Input -->
+        <div id="apply-container" class="hidden flex-col gap-gutter-md">
+          <label for="apply-input" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+            Enter your exact numerical value for f&#39;(1):
+          </label>
+          <div class="flex items-center gap-gutter-md flex-wrap">
+            <span class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">f&#39;(1) =</span>
+            <input id="apply-input" type="text" inputmode="numeric" placeholder="e.g. 54" class="w-44 px-gutter-md py-3 rounded border-2 border-light-outline-variant border-b-4 bg-light-surface-container-lowest font-mono text-mono-md text-light-on-surface tabular-nums focus:border-light-primary focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <!-- 3. ANALYZE: Sequence / Order the Steps -->
+        <div id="analyze-container" class="hidden flex-col gap-gutter-md">
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+            Click the steps in order (1 → 2 → 3) to build the derivation:
+          </p>
+          <div id="analyze-slots" class="grid grid-cols-1 gap-gutter-sm">
+            <div class="analyze-slot flex items-center gap-gutter-md px-gutter-md py-3 rounded border-2 border-dashed border-light-outline-variant bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md shrink-0" data-design-text-token="label-md">1</span>
+              <span class="slot-text font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Click a step below...</span>
+            </div>
+            <div class="analyze-slot flex items-center gap-gutter-md px-gutter-md py-3 rounded border-2 border-dashed border-light-outline-variant bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md shrink-0" data-design-text-token="label-md">2</span>
+              <span class="slot-text font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Click a step below...</span>
+            </div>
+            <div class="analyze-slot flex items-center gap-gutter-md px-gutter-md py-3 rounded border-2 border-dashed border-light-outline-variant bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-7 h-7 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md shrink-0" data-design-text-token="label-md">3</span>
+              <span class="slot-text font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Click a step below...</span>
+            </div>
+          </div>
+
+          <div id="analyze-pool" class="grid grid-cols-1 gap-gutter-sm pt-gutter-xs">
+            <button type="button" data-step-id="1" class="step-card text-left flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+              <code class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Factor out e^(3x): e^(3x) · (1 + 3x)</code>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Add</span>
+            </button>
+            <button type="button" data-step-id="0" class="step-card text-left flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+              <code class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Apply Product Rule: (1)·e^(3x) + x·d/dx[e^(3x)]</code>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Add</span>
+            </button>
+            <button type="button" data-step-id="2" class="step-card text-left flex items-center justify-between gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+              <code class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Apply Chain Rule to e^(3x): 1·e^(3x) + x·3e^(3x)</code>
+              <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Add</span>
+            </button>
+          </div>
+          <button id="reset-sequence-btn" type="button" class="self-start font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">
+            Reset step order
+          </button>
+        </div>
+
+        <!-- 4. EVALUATE: Spot the Mistake in Worked Solution -->
+        <div id="evaluate-container" class="hidden flex-col gap-gutter-sm" role="radiogroup" aria-label="Worked solution lines">
+          <div role="radio" aria-checked="false" tabindex="0" data-line-index="0" class="eval-line flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="eval-badge inline-flex items-center justify-center px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm">Line 1</span>
+            <code class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Outer derivative of sin(u) is cos(u) → cos(4x²)</code>
+          </div>
+          <div role="radio" aria-checked="false" tabindex="0" data-line-index="1" class="eval-line flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="eval-badge inline-flex items-center justify-center px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm">Line 2</span>
+            <code class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Inner derivative of 4x² is 4x</code>
+          </div>
+          <div role="radio" aria-checked="false" tabindex="0" data-line-index="2" class="eval-line flex items-center gap-gutter-md bg-light-surface-container-lowest border-2 border-light-outline-variant border-b-4 rounded p-gutter-md cursor-pointer hover:border-light-primary hover:-translate-y-0.5 active:translate-y-0.5 transition-transform duration-state-change ease-state-change">
+            <span class="eval-badge inline-flex items-center justify-center px-2.5 py-1 rounded-sm bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0" data-design-text-token="label-sm">Line 3</span>
+            <code class="font-mono text-mono-md text-light-on-surface" data-design-text-token="mono-md">Final answer: 4x · cos(4x²)</code>
+          </div>
+        </div>
+
+        <!-- Hint Banner (Hidden by default) -->
+        <!-- COMPONENT: alert-info -->
+        <div id="hint-banner" role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="hidden items-start gap-gutter-md p-gutter-md rounded-md bg-light-surface-variant text-light-on-surface-variant border border-light-outline-variant animate-spark-enter">
+          <span class="material-symbols-outlined text-title-lg text-light-primary shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+          <div class="flex-1">
+            <p id="hint-text" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty">
+              Hint: Treat the inside expression (3x² + 1) as u, differentiate u⁴ first, then multiply by du/dx.
+            </p>
+          </div>
+          <button id="dismiss-hint-btn" type="button" aria-label="Dismiss hint" class="inline-flex items-center justify-center w-7 h-7 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant shrink-0">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Instant Check Feedback: Success (Hidden by default) -->
+        <!-- COMPONENT: alert-success -->
+        <div id="feedback-success" role="alert" data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="hidden items-start gap-gutter-md p-gutter-md rounded-md bg-success-container text-on-success-container border border-success animate-spark-enter">
+          <span class="material-symbols-outlined text-title-lg text-success shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <div class="flex-1 flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-success-container">Spot on!</span>
+            <p id="success-why" data-design-text-token="body-md" class="font-body text-body-md text-on-success-container text-pretty">
+              You differentiated the outer power 4(3x² + 1)³ and multiplied by the inner derivative 6x to get 24x(3x² + 1)³.
+            </p>
+          </div>
+        </div>
+
+        <!-- Instant Check Feedback: Error / Micro-lesson (Hidden by default) -->
+        <!-- COMPONENT: alert-error -->
+        <div id="feedback-error" role="alert" data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="hidden items-start gap-gutter-md p-gutter-md rounded-md bg-light-error-container text-light-on-error-container border border-light-error animate-spark-enter">
+          <span class="material-symbols-outlined text-title-lg text-light-error shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">info</span>
+          <div class="flex-1 flex flex-col gap-1">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-error-container">Not quite — here is why</span>
+            <p id="error-why" data-design-text-token="body-md" class="font-body text-body-md text-light-on-error-container text-pretty">
+              You differentiated the outer power, but forgot to multiply by the inner derivative 6x. We will queue a quick Chain Rule follow-up at the end.
+            </p>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Action Bar -->
+    <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-lowest">
+      <div class="max-w-3xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-secondary -->
+          <button id="hint-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">lightbulb</span>
+            <span data-design-text-token="label-lg">Show hint</span>
+          </button>
+
+          <span class="hidden sm:inline font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            Press 1–4 to pick · Enter to check
+          </span>
+        </div>
+
+        <!-- COMPONENT: button-primary -->
+        <button id="primary-action-btn" data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" type="button" disabled class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-primary-container active:scale-95 transition-transform duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 disabled:bg-light-surface-container-highest disabled:text-light-on-surface-variant disabled:cursor-not-allowed disabled:shadow-none">
+          <span id="primary-action-label" data-design-text-token="label-lg">Check answer</span>
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        {
+          type: 'mcq',
+          number: 4,
+          total: 12,
+          bloomLabel: "Bloom's Level 2 · Understand",
+          typeLabel: 'Multiple choice',
+          concept: 'Concept: Chain Rule',
+          stem: 'Find the derivative of f(x) with respect to x:',
+          equation: 'f(x) = (3x² + 1)⁴',
+          options: [
+            { letter: 'A', text: '4(3x² + 1)³', why: 'You differentiated the outer power, but forgot to multiply by the inner derivative 6x.' },
+            { letter: 'B', text: '24x(3x² + 1)³', why: 'You differentiated the outer power 4(3x² + 1)³ and multiplied by the inner derivative 6x to get 24x(3x² + 1)³.' },
+            { letter: 'C', text: '12x(3x² + 1)³', why: 'Close! The derivative of 3x² is 6x, not 3x, so 4 · 6x gives 24x instead of 12x.' },
+            { letter: 'D', text: '4(6x)³', why: 'Keep the original inner expression (3x² + 1) inside the outer derivative before multiplying by 6x.' }
+          ],
+          correctIndex: 1,
+          hint: 'Hint: Treat (3x² + 1) as u, differentiate u⁴ first, then multiply by du/dx.'
+        },
+        {
+          type: 'apply',
+          number: 5,
+          total: 12,
+          bloomLabel: "Bloom's Level 3 · Apply",
+          typeLabel: 'Numeric solve',
+          concept: 'Concept: Chain Rule Application',
+          stem: 'Evaluate the derivative f\'(x) at x = 1:',
+          equation: 'f(x) = (2x + 1)³',
+          correctAnswer: '54',
+          successWhy: 'Nailed it! f\'(x) = 3(2x + 1)² · 2 = 6(2x + 1)². At x = 1, 6(3)² = 54.',
+          errorWhy: 'Not quite—remember f\'(x) = 3(2x + 1)² · 2. Plugging in x = 1 gives 6 · 3² = 54.',
+          hint: 'Hint: Differentiate first to get 6(2x + 1)², then substitute x = 1.'
+        },
+        {
+          type: 'analyze',
+          number: 6,
+          total: 12,
+          bloomLabel: "Bloom's Level 4 · Analyze",
+          typeLabel: 'Order steps',
+          concept: 'Concept: Product & Chain Analysis',
+          stem: 'Arrange the 3 steps in order to find the derivative:',
+          equation: 'd/dx [ x · e^(3x) ]',
+          correctOrder: ['0', '2', '1'],
+          successWhy: 'Clean breakdown! Product Rule splits the terms, Chain Rule differentiates e^(3x), and factoring simplifies it.',
+          errorWhy: 'Check the sequence: start with Product Rule (1)·e^(3x) + x·d/dx[e^(3x)], then apply Chain Rule, then factor.',
+          hint: 'Hint: Start by splitting x · e^(3x) with the Product Rule before applying Chain Rule.'
+        },
+        {
+          type: 'evaluate',
+          number: 7,
+          total: 12,
+          bloomLabel: "Bloom's Level 5 · Evaluate",
+          typeLabel: 'Spot the mistake',
+          concept: 'Concept: Error Diagnosis',
+          stem: 'A student solved d/dx [ sin(4x²) ]. Click the line where the first mistake happens:',
+          equation: 'd/dx [ sin(4x²) ]',
+          correctLine: 1,
+          successWhy: 'Sharp eye! In Line 2, d/dx(4x²) is 8x, not 4x—missing the power of 2 is a classic Chain Rule slip.',
+          errorWhy: 'Look closely at Line 2: the derivative of 4x² is 8x, not 4x.',
+          hint: 'Hint: Check the Power Rule on 4x² in the inner derivative step.'
+        }
+      ];
+
+      let currentIdx = 0;
+      let selectedIndex = null;
+      let selectedEvalLine = null;
+      let chosenSequence = [];
+      let checked = false;
+      let streak = 3;
+
+      const bloomTabs = Array.from(document.querySelectorAll('.bloom-tab'));
+      const bloomBadge = document.getElementById('bloom-badge');
+      const typeLabel = document.getElementById('question-type-label');
+      const optionsList = document.getElementById('options-list');
+      const applyContainer = document.getElementById('apply-container');
+      const analyzeContainer = document.getElementById('analyze-container');
+      const evaluateContainer = document.getElementById('evaluate-container');
+
+      const optionTiles = Array.from(document.querySelectorAll('.option-tile'));
+      const applyInput = document.getElementById('apply-input');
+      const analyzeSlots = Array.from(document.querySelectorAll('.analyze-slot'));
+      const stepCards = Array.from(document.querySelectorAll('.step-card'));
+      const resetSeqBtn = document.getElementById('reset-sequence-btn');
+      const evalLines = Array.from(document.querySelectorAll('.eval-line'));
+
+      const primaryBtn = document.getElementById('primary-action-btn');
+      const primaryLabel = document.getElementById('primary-action-label');
+      const hintBtn = document.getElementById('hint-btn');
+      const hintBanner = document.getElementById('hint-banner');
+      const dismissHintBtn = document.getElementById('dismiss-hint-btn');
+      const hintText = document.getElementById('hint-text');
+      const feedbackSuccess = document.getElementById('feedback-success');
+      const feedbackError = document.getElementById('feedback-error');
+      const successWhy = document.getElementById('success-why');
+      const errorWhy = document.getElementById('error-why');
+      const streakChip = document.getElementById('streak-chip');
+      const streakCount = document.getElementById('streak-count');
+      const progressLabel = document.getElementById('progress-label');
+      const progressPct = document.getElementById('progress-pct');
+      const progressFill = document.getElementById('progress-bar-fill');
+      const conceptLabel = document.getElementById('concept-label');
+      const questionStem = document.getElementById('question-stem');
+      const questionEquation = document.getElementById('question-equation');
+      const flagBtn = document.getElementById('flag-btn');
+      const flagIcon = document.getElementById('flag-icon');
+      const flagLabel = document.getElementById('flag-label');
+
+      function setPrimaryEnabled(enabled) {
+        primaryBtn.disabled = !enabled;
+        primaryBtn.setAttribute('data-component-id', enabled ? 'button-primary' : 'button-primary-disabled');
+      }
+
+      function resetTileClasses(tile, badgeSelector) {
+        tile.classList.remove(
+          'border-light-primary', 'bg-light-surface-variant', 'ring-2', 'ring-light-primary',
+          'border-success', 'bg-success-container',
+          'border-light-error', 'bg-light-error-container',
+          'animate-option-pop', 'animate-wrong-shake'
+        );
+        tile.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+        const badge = tile.querySelector(badgeSelector);
+        if (badge) {
+          badge.classList.remove('bg-light-primary', 'text-light-on-primary', 'bg-success', 'text-on-success', 'bg-light-error', 'text-light-on-error');
+          badge.classList.add('bg-light-surface-container', 'text-light-on-surface');
+        }
+      }
+
+      function selectOption(index) {
+        if (checked || questions[currentIdx].type !== 'mcq') return;
+        selectedIndex = index;
+        optionTiles.forEach((tile, i) => {
+          resetTileClasses(tile, '.option-badge');
+          const isSelected = i === index;
+          tile.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            tile.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+            tile.classList.add('border-light-primary', 'bg-light-surface-variant', 'ring-2', 'ring-light-primary');
+            void tile.offsetWidth;
+            tile.classList.add('animate-option-pop');
+            const badge = tile.querySelector('.option-badge');
+            badge.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+            badge.classList.add('bg-light-primary', 'text-light-on-primary');
+          }
+        });
+        setPrimaryEnabled(true);
+      }
+
+      function selectEvalLine(index) {
+        if (checked || questions[currentIdx].type !== 'evaluate') return;
+        selectedEvalLine = index;
+        evalLines.forEach((line, i) => {
+          resetTileClasses(line, '.eval-badge');
+          const isSelected = i === index;
+          line.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+          if (isSelected) {
+            line.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+            line.classList.add('border-light-primary', 'bg-light-surface-variant', 'ring-2', 'ring-light-primary');
+            void line.offsetWidth;
+            line.classList.add('animate-option-pop');
+            const badge = line.querySelector('.eval-badge');
+            badge.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+            badge.classList.add('bg-light-primary', 'text-light-on-primary');
+          }
+        });
+        setPrimaryEnabled(true);
+      }
+
+      function resetSequence() {
+        chosenSequence = [];
+        analyzeSlots.forEach((slot) => {
+          slot.classList.remove('border-solid', 'border-light-primary', 'bg-light-surface-container-lowest', 'border-success', 'bg-success-container', 'border-light-error', 'bg-light-error-container', 'animate-option-pop', 'animate-wrong-shake');
+          slot.classList.add('border-dashed', 'border-light-outline-variant', 'bg-light-surface-container-low');
+          const txt = slot.querySelector('.slot-text');
+          txt.textContent = 'Click a step below...';
+          txt.classList.remove('text-light-on-surface');
+          txt.classList.add('text-light-on-surface-variant');
+        });
+        stepCards.forEach((btn) => {
+          btn.disabled = false;
+          btn.classList.remove('opacity-40', 'cursor-not-allowed');
+        });
+        setPrimaryEnabled(false);
+      }
+
+      function showResult(isCorrect, whyText) {
+        if (isCorrect) {
+          streak += 1;
+          streakCount.textContent = streak + ' streak';
+          streakChip.classList.remove('animate-streak-pop');
+          void streakChip.offsetWidth;
+          streakChip.classList.add('animate-streak-pop');
+          successWhy.textContent = whyText;
+          feedbackSuccess.classList.remove('hidden');
+          feedbackSuccess.classList.add('flex');
+        } else {
+          streak = 0;
+          streakCount.textContent = '0 streak';
+          errorWhy.textContent = whyText;
+          feedbackError.classList.remove('hidden');
+          feedbackError.classList.add('flex');
+        }
+        primaryLabel.textContent = 'Next question';
+      }
+
+      function checkAnswer() {
+        if (checked) return;
+        const q = questions[currentIdx];
+        checked = true;
+
+        hintBanner.classList.add('hidden');
+        hintBanner.classList.remove('flex');
+
+        if (q.type === 'mcq') {
+          const isCorrect = selectedIndex === q.correctIndex;
+          optionTiles.forEach((tile, i) => {
+            tile.classList.remove('animate-option-pop', 'animate-wrong-shake');
+            if (i === q.correctIndex) {
+              tile.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'border-light-primary', 'bg-light-surface-variant', 'ring-light-primary');
+              tile.classList.add('border-success', 'bg-success-container');
+              void tile.offsetWidth;
+              tile.classList.add('animate-option-pop');
+              const badge = tile.querySelector('.option-badge');
+              badge.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'bg-light-primary', 'text-light-on-primary');
+              badge.classList.add('bg-success', 'text-on-success');
+            } else if (i === selectedIndex && !isCorrect) {
+              tile.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'border-light-primary', 'bg-light-surface-variant', 'ring-light-primary');
+              tile.classList.add('border-light-error', 'bg-light-error-container');
+              void tile.offsetWidth;
+              tile.classList.add('animate-wrong-shake');
+              const badge = tile.querySelector('.option-badge');
+              badge.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'bg-light-primary', 'text-light-on-primary');
+              badge.classList.add('bg-light-error', 'text-light-on-error');
+            }
+          });
+          showResult(isCorrect, q.options[selectedIndex].why);
+        } else if (q.type === 'apply') {
+          const val = applyInput.value.trim();
+          const isCorrect = val === q.correctAnswer;
+          applyInput.classList.remove('border-light-outline-variant', 'border-light-primary', 'animate-option-pop', 'animate-wrong-shake');
+          if (isCorrect) {
+            applyInput.classList.add('border-success', 'bg-success-container', 'animate-option-pop');
+            showResult(true, q.successWhy);
+          } else {
+            applyInput.classList.add('border-light-error', 'bg-light-error-container', 'animate-wrong-shake');
+            showResult(false, q.errorWhy);
+          }
+        } else if (q.type === 'analyze') {
+          const isCorrect = chosenSequence.length === 3 && chosenSequence.every((id, i) => id === q.correctOrder[i]);
+          analyzeSlots.forEach((slot) => {
+            slot.classList.remove('border-light-primary', 'bg-light-surface-container-lowest');
+            if (isCorrect) {
+              slot.classList.add('border-success', 'bg-success-container', 'animate-option-pop');
+            } else {
+              slot.classList.add('border-light-error', 'bg-light-error-container', 'animate-wrong-shake');
+            }
+          });
+          showResult(isCorrect, isCorrect ? q.successWhy : q.errorWhy);
+        } else if (q.type === 'evaluate') {
+          const isCorrect = selectedEvalLine === q.correctLine;
+          evalLines.forEach((line, i) => {
+            line.classList.remove('animate-option-pop', 'animate-wrong-shake');
+            if (i === q.correctLine) {
+              line.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'border-light-primary', 'bg-light-surface-variant', 'ring-light-primary');
+              line.classList.add('border-success', 'bg-success-container', 'animate-option-pop');
+              const badge = line.querySelector('.eval-badge');
+              badge.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'bg-light-primary', 'text-light-on-primary');
+              badge.classList.add('bg-success', 'text-on-success');
+            } else if (i === selectedEvalLine && !isCorrect) {
+              line.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'border-light-primary', 'bg-light-surface-variant', 'ring-light-primary');
+              line.classList.add('border-light-error', 'bg-light-error-container', 'animate-wrong-shake');
+              const badge = line.querySelector('.eval-badge');
+              badge.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'bg-light-primary', 'text-light-on-primary');
+              badge.classList.add('bg-light-error', 'text-light-on-error');
+            }
+          });
+          showResult(isCorrect, isCorrect ? q.successWhy : q.errorWhy);
+        }
+      }
+
+      function loadQuestion(idx) {
+        currentIdx = idx;
+        const q = questions[idx];
+        const card = document.getElementById('question-card');
+        selectedIndex = null;
+        selectedEvalLine = null;
+        checked = false;
+
+        card.classList.remove('animate-spark-enter', 'animate-card-swap');
+        void card.offsetWidth;
+        card.classList.add('animate-card-swap');
+
+        bloomTabs.forEach((tab, i) => {
+          const active = i === idx;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.classList.toggle('bg-light-primary', active);
+          tab.classList.toggle('text-light-on-primary', active);
+          tab.classList.toggle('bg-light-surface-variant', !active);
+          tab.classList.toggle('text-light-on-surface-variant', !active);
+        });
+
+        conceptLabel.textContent = q.concept;
+        bloomBadge.textContent = q.bloomLabel;
+        typeLabel.textContent = q.typeLabel;
+        questionStem.textContent = q.stem;
+        questionEquation.textContent = q.equation;
+        hintText.textContent = q.hint;
+
+        const pct = Math.round((q.number / q.total) * 100);
+        progressLabel.textContent = 'Question ' + q.number + ' of ' + q.total;
+        progressPct.textContent = pct + '%';
+        progressFill.style.transform = 'scaleX(' + (q.number / q.total).toFixed(3) + ')';
+
+        optionsList.classList.add('hidden');
+        applyContainer.classList.add('hidden');
+        applyContainer.classList.remove('flex');
+        analyzeContainer.classList.add('hidden');
+        analyzeContainer.classList.remove('flex');
+        evaluateContainer.classList.add('hidden');
+        evaluateContainer.classList.remove('flex');
+
+        if (q.type === 'mcq') {
+          optionsList.classList.remove('hidden');
+          optionTiles.forEach((tile, i) => {
+            resetTileClasses(tile, '.option-badge');
+            tile.setAttribute('aria-checked', 'false');
+          });
+        } else if (q.type === 'apply') {
+          applyContainer.classList.remove('hidden');
+          applyContainer.classList.add('flex');
+          applyInput.value = '';
+          applyInput.classList.remove('border-success', 'bg-success-container', 'border-light-error', 'bg-light-error-container', 'animate-option-pop', 'animate-wrong-shake');
+          applyInput.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+        } else if (q.type === 'analyze') {
+          analyzeContainer.classList.remove('hidden');
+          analyzeContainer.classList.add('flex');
+          resetSequence();
+        } else if (q.type === 'evaluate') {
+          evaluateContainer.classList.remove('hidden');
+          evaluateContainer.classList.add('flex');
+          evalLines.forEach((line) => {
+            resetTileClasses(line, '.eval-badge');
+            line.setAttribute('aria-checked', 'false');
+          });
+        }
+
+        hintBanner.classList.add('hidden');
+        hintBanner.classList.remove('flex');
+        feedbackSuccess.classList.add('hidden');
+        feedbackSuccess.classList.remove('flex');
+        feedbackError.classList.add('hidden');
+        feedbackError.classList.remove('flex');
+
+        primaryLabel.textContent = 'Check answer';
+        setPrimaryEnabled(false);
+      }
+
+      bloomTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.getAttribute('data-bloom-idx'));
+          loadQuestion(idx);
+        });
+      });
+
+      optionTiles.forEach((tile, index) => {
+        tile.addEventListener('click', () => selectOption(index));
+        tile.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectOption(index);
+          }
+        });
+      });
+
+      applyInput.addEventListener('input', () => {
+        if (!checked) {
+          setPrimaryEnabled(applyInput.value.trim().length > 0);
+        }
+      });
+
+      stepCards.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (checked || chosenSequence.length >= 3) return;
+          const stepId = btn.getAttribute('data-step-id');
+          const slotIdx = chosenSequence.length;
+          chosenSequence.push(stepId);
+          const slot = analyzeSlots[slotIdx];
+          slot.classList.remove('border-dashed', 'border-light-outline-variant', 'bg-light-surface-container-low');
+          slot.classList.add('border-solid', 'border-light-primary', 'bg-light-surface-container-lowest', 'animate-option-pop');
+          const txt = slot.querySelector('.slot-text');
+          txt.textContent = btn.querySelector('code').textContent;
+          txt.classList.remove('text-light-on-surface-variant');
+          txt.classList.add('text-light-on-surface');
+          btn.disabled = true;
+          btn.classList.add('opacity-40', 'cursor-not-allowed');
+          if (chosenSequence.length === 3) {
+            setPrimaryEnabled(true);
+          }
+        });
+      });
+
+      resetSeqBtn.addEventListener('click', () => {
+        if (!checked) resetSequence();
+      });
+
+      evalLines.forEach((line, index) => {
+        line.addEventListener('click', () => selectEvalLine(index));
+        line.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectEvalLine(index);
+          }
+        });
+      });
+
+      primaryBtn.addEventListener('click', () => {
+        if (!checked) {
+          checkAnswer();
+        } else {
+          loadQuestion((currentIdx + 1) % questions.length);
+        }
+      });
+
+      hintBtn.addEventListener('click', () => {
+        const isHidden = hintBanner.classList.contains('hidden');
+        if (isHidden) {
+          hintBanner.classList.remove('hidden');
+          hintBanner.classList.add('flex');
+        } else {
+          hintBanner.classList.add('hidden');
+          hintBanner.classList.remove('flex');
+        }
+      });
+
+      dismissHintBtn.addEventListener('click', () => {
+        hintBanner.classList.add('hidden');
+        hintBanner.classList.remove('flex');
+      });
+
+      flagBtn.addEventListener('click', () => {
+        const flagged = flagBtn.getAttribute('aria-pressed') === 'true';
+        const next = !flagged;
+        flagBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        if (next) {
+          flagBtn.classList.add('border-light-secondary', 'text-light-secondary');
+          flagIcon.style.fontVariationSettings = "'FILL' 1";
+          flagLabel.textContent = 'Flagged';
+        } else {
+          flagBtn.classList.remove('border-light-secondary', 'text-light-secondary');
+          flagIcon.style.fontVariationSettings = "'FILL' 0";
+          flagLabel.textContent = 'Flag for review';
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (questions[currentIdx].type === 'mcq' && ['1', '2', '3', '4'].includes(e.key)) {
+          selectOption(Number(e.key) - 1);
+        } else if (e.key === 'Enter' && !primaryBtn.disabled && document.activeElement.tagName !== 'BUTTON') {
+          primaryBtn.click();
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>
